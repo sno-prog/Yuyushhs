@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AFFS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blood: #8B0000;
+            --glow: #DC143C;
+            --void: #000;
+            --flesh: #ffebee;
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html, body {
+            height: 100%;
+            overflow: hidden;
+            background: var(--void);
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path fill="%23DC143C" d="M16 2 L2 30 L30 30 Z"/></svg>') 16 16, auto;
+        }
+
+        /* TELA DE ENTRADA - TERROR ABSOLUTO */
+        #intro {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, var(--void) 0%, var(--blood) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: pulse 2s infinite;
+            font-family: 'Nosifer', cursive;
+            color: var(--glow);
+            text-align: center;
+            text-shadow: 0 0 20px var(--glow);
+        }
+
+        @keyframes pulse {
+            0%, 100% { filter: brightness(1) hue-rotate(0deg); }
+            50% { filter: brightness(1.3) hue-rotate(5deg); }
+        }
+
+        #intro h1 {
+            font-size: 4rem;
+            animation: drip 3s infinite;
+            letter-spacing: 8px;
+        }
+
+        @keyframes drip {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+            100% { transform: translateY(0); }
+        }
+
+        #intro p {
+            font-size: 1.5rem;
+            margin: 20px 0;
+            opacity: 0;
+            animation: fadeIn 2s forwards 1s;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        #enter-btn {
+            margin-top: 30px;
+            padding: 15px 40px;
+            background: transparent;
+            border: 3px solid var(--glow);
+            color: var(--glow);
+            font-family: 'Creepster', cursive;
+            font-size: 1.8rem;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.5s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #enter-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 0; height: 0;
+            background: var(--glow);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.6s;
+            z-index: -1;
+        }
+
+        #enter-btn:hover::before {
+            width: 300px; height: 300px;
+        }
+
+        #enter-btn:hover {
+            color: #000;
+            box-shadow: 0 0 50px var(--glow);
+        }
+
+        /* JOGO - TERROR PSICOLÓGICO */
+        #game {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            color: var(--glow);
+            font-family: 'Creepster', cursive;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+
+        #story {
+            font-size: 1.6rem;
+            line-height: 1.6;
+            max-width: 90%;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: type 3s steps(40) forwards;
+            white-space: pre-wrap;
+        }
+
+        @keyframes type {
+            from { width: 0; }
+            to { width: 100%; opacity: 1; }
+        }
+
+        #choices {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        button {
+            background: rgba(139,0,0,0.3);
+            border: 2px solid var(--glow);
+            color: var(--glow);
+            padding: 16px;
+            font-size: 1.3rem;
+            font-family: 'Creepster', cursive;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(220,20,60,0.2), transparent);
+            transition: 0.8s;
+        }
+
+        button:hover::after { left: 100%; }
+        button:hover {
+            background: var(--glow);
+            color: #000;
+            transform: scale(1.05);
+            box-shadow: 0 0 30px var(--glow);
+        }
+
+        /* TELA FINAL - MALDIÇÃO */
+        #end {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            color: #fff;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            text-align: center;
+            z-index: 10000;
+            animation: glitch 1s infinite;
+        }
+
+        @keyframes glitch {
+            0% { text-shadow: 0 0 10px #fff; }
+            10% { text-shadow: 5px 5px 0 #DC143C, -5px -5px 0 #00ff00; }
+            20% { text-shadow: -5px -5px 0 #00ffff, 5px 5px 0 #ff00ff; }
+            30% { text-shadow: 0 0 20px #fff; }
+        }
+
+        /* CURSOR MALIGNO */
+        body::after {
+            content: '';
+            position: fixed;
+            width: 20px; height: 20px;
+            background: radial-gradient(circle, var(--glow) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99999;
+            animation: pulse-cursor 1.5s infinite;
+            transform: translate(-50%, -50%);
+        }
+
+        @keyframes pulse-cursor {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.5); opacity: 0.5; }
+        }
+
+        /* SOM DE FUNDO */
+        #bg { volume: 0.3; }
+    </style>
+</head>
+<body>
+
+<!-- TELA DE ENTRADA -->
+<div id="intro">
+    <h1>AFFS</h1>
+    <p>Você abriu algo que não deveria.</p>
+    <p>Agora... <span style="color:#fff;">não tem volta.</span></p>
+    <button id="enter-btn">ENTRAR</button>
+</div>
+
+<!-- JOGO -->
+<div id="game">
+    <div id="story"></div>
+    <div id="choices"></div>
+</div>
+
+<!-- FIM -->
+<div id="end"></div>
+
+<audio id="bg" loop autoplay>
+    <source src="https://www.fesliyanstudios.com/play-mp3/6564" type="audio/mpeg">
+</audio>
+<audio id="click">
+    <source src="https://cdn.pixabay.com/audio/2023/03/24/02-32-29-843_200x200.mp3" type="audio/mpeg">
+</audio>
+<audio id="scream">
+    <source src="https://cdn.pixabay.com/download/audio/2022/05/24/audio_8f2d2e6e7f.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const intro = document.getElementById('intro');
+    const game = document.getElementById('game');
+    const storyEl = document.getElementById('story');
+    const choicesEl = document.getElementById('choices');
+    const end = document.getElementById('end');
+    const bg = document.getElementById('bg');
+    const click = document.getElementById('click');
+    const scream = document.getElementById('scream');
+
+    // HISTÓRIA DO TERROR
+    const scenes = {
+        start: {
+            text: "Você está sozinho em casa.\nÉ 3:33 da manhã.\nO celular vibra.\nUma mensagem: \"AFFS\"",
+            choices: [
+                { text: "Ignorar", next: "ignore" },
+                { text: "Responder", next: "respond" }
+            ]
+        },
+        ignore: {
+            text: "O celular vibra de novo.\nE de novo.\nA tela acende sozinha.\n\"VOCÊ NÃO PODE IGNORAR.\"",
+            choices: [
+                { text: "Desligar o celular", next: "off" },
+                { text: "Olhar", next: "look" }
+            ]
+        },
+        respond: {
+            text: "\"AFFS\" aparece na sua tela.\nO cursor pisca.\nVocê digita: \"Quem é?\"\nResposta: \"EU SOU VOCÊ.\"",
+            choices: [
+                { text: "Bloquear", next: "block" },
+                { text: "Continuar", next: "continue" }
+            ]
+        },
+        off: {
+            text: "Você desliga.\nSilêncio.\nDe repente, a luz do quarto pisca.\nA TV liga sozinha.\nNa tela: AFFS",
+            choices: [],
+            end: "Você está sendo observado. Para sempre."
+        },
+        look: {
+            text: "Você olha.\nA tela mostra sua câmera frontal.\nMas você não está lá.\nAlguém está no seu lugar.",
+            choices: [],
+            end: "ELE ESTÁ NA SUA CASA AGORA."
+        },
+        block: {
+            text: "Bloqueado.\nMas o WhatsApp abre sozinho.\nNova conversa: \"AFFS\"\nFoto de perfil: VOCÊ DORMINDO.",
+            choices: [],
+            end: "ELE TE CONHECE MELHOR QUE VOCÊ."
+        },
+        continue: {
+            text: "Você digita: \"O que quer?\"\nResposta: \"QUERO QUE VOCÊ SAIBA.\"\nA luz apaga.\nUm sussurro: \"AFFS\"",
+            choices: [],
+            end: "VOCÊ NUNCA ESTEVE SOZINHO."
+        }
+    };
+
+    let current = 'start';
+
+    document.getElementById('enter-btn').onclick = () => {
+        click.play();
+        intro.style.animation = 'fadeOut 1s forwards';
+        setTimeout(() => {
+            intro.style.display = 'none';
+            game.style.display = 'flex';
+            bg.play();
+            loadScene('start');
+        }, 1000);
+    };
+
+    function loadScene(key) {
+        const scene = scenes[key];
+        storyEl.textContent = '';
+        setTimeout(() => {
+            typeWriter(scene.text, () => {
+                choicesEl.innerHTML = '';
+                if (scene.choices) {
+                    scene.choices.forEach(c => {
+                        const btn = document.createElement('button');
+                        btn.textContent = c.text;
+                        btn.onclick = () => {
+                            click.play();
+                            loadScene(c.next);
+                        };
+                        choicesEl.appendChild(btn);
+                    });
+                } else {
+                    setTimeout(() => {
+                        scream.play();
+                        endGame(scene.end);
+                    }, 2000);
+                }
+            });
+        }, 500);
+    }
+
+    function typeWriter(text, callback) {
+        let i = 0;
+        const interval = setInterval(() => {
+            storyEl.textContent += text[i];
+            i++;
+            if (i > text.length) {
+                clearInterval(interval);
+                callback();
+            }
+        }, 50);
+    }
+
+    function endGame(message) {
+        game.style.display = 'none';
+        end.innerHTML = `<div>${message}</div><br><small>Você não pode sair.</small>`;
+        end.style.display = 'flex';
+        setInterval(() => {
+            document.body.style.filter = `hue-rotate(${Math.random()*360}deg)`;
+        }, 100);
+    }
+
+    // CURSOR MALIGNO
+    document.addEventListener('mousemove', e => {
+        document.body.style.setProperty('--x', e.clientX + 'px');
+        document.body.style.setProperty('--y', e.clientY + 'px');
+        document.body.style.background = `radial-gradient(circle at ${e.clientX}px ${e.clientY}px, #111 0%, #000 100%)`;
+    });
+
+    // EFEITO DE TELA TREME
+    setInterval(() => {
+        if (Math.random() < 0.1) {
+            document.body.style.animation = 'shake 0.5s';
+            setTimeout(() => document.body.style.animation = '', 500);
+        }
+    }, 3000);
+
+    // BLOQUEIA FECHAR
+    window.addEventListener('beforeunload', e => {
+        e.preventDefault();
+        e.returnValue = '';
+        return 'VOCÊ TEM CERTEZA?';
+    });
+</script>
+
+</body>
+</html>
